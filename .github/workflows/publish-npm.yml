@@ -1,0 +1,33 @@
+name: Publish JS SDK
+
+# Requiere el secret NPM_TOKEN (automation token con permiso de publish).
+# Publica audithon-sdk con provenance de npm (repo público).
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    name: Publish audithon-sdk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+      - name: Validate package
+        working-directory: sdk/js
+        run: npm pack --dry-run
+      - name: Publish with provenance
+        working-directory: sdk/js
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance

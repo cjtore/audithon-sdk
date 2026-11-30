@@ -1,0 +1,43 @@
+name: Publish Python SDK
+
+# Trusted Publishing (OIDC), sin API token.
+#
+# Configuración en PyPI (proyecto audithon → Manage → Publishing):
+#  - GitHub owner: cjtore
+#  - Repository: audithon-sdk
+#  - Workflow: publish-pypi.yml
+#  - Environment: pypi
+#
+# Ejecutar con workflow_dispatch o un tag v*.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pypi:
+    name: Build and publish audithon
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/audithon
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build sdist and wheel
+        working-directory: sdk/python
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/dist/

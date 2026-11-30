@@ -1,0 +1,36 @@
+{
+  "name": "audithon-sdk",
+  "version": "0.1.1",
+  "description": "Official JavaScript/TypeScript client for the Audithon audit and Quality Gate API.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "audithon",
+    "audit",
+    "security",
+    "quality-gate",
+    "ci",
+    "ai-generated"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cjtore/audithon-sdk"
+  },
+  "homepage": "https://audithon.dev/docs"
+}
